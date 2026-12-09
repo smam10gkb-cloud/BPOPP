@@ -1,0 +1,6 @@
+{
+  "name": "BPOPP SMAMIO Terintegrasi",
+  "description": "Aplikasi pengelolaan dan pelaporan dana BPOPP SMA Muhammadiyah 10 GKB Gresik yang terintegrasi untuk BKU, Kwitansi, Buku Pembantu Pajak, Rekapitulasi Kode Rekening, SPTJM, serta impor/ekspor workbook Excel multi-sheet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

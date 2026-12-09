@@ -1,0 +1,148 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account profile for signed-in school operators and treasurers.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "activeWorkspaceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "activeWorkspaceId", "createdAt", "updatedAt"]
+    },
+    "BpoppWorkspace": {
+      "title": "BpoppWorkspace",
+      "description": "Root BPOPP accounting workspace storing school profile, physical cash register counts, and school holidays.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "profile": { "type": "object" },
+        "cashCount": { "type": "object" },
+        "holidays": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "profile", "cashCount", "holidays", "createdAt", "updatedAt"]
+    },
+    "WorkspaceMember": {
+      "title": "WorkspaceMember",
+      "description": "Collaborator authorization record (Bendahara, Operator, Kepala Sekolah) for a workspace.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin", "editor", "viewer"] },
+        "addedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "addedBy", "createdAt", "updatedAt"]
+    },
+    "BpoppAccountCode": {
+      "title": "BpoppAccountCode",
+      "description": "Master account code and budget ceiling inside a workspace.",
+      "type": "object",
+      "properties": {
+        "kode": { "type": "string", "maxLength": 40 },
+        "uraian": { "type": "string", "maxLength": 240 },
+        "komponenBpopp": { "type": "string", "maxLength": 240 },
+        "standarNasional": { "type": "string", "maxLength": 10 },
+        "komponenKolom": { "type": "integer" },
+        "jenisBelanja": { "type": "string", "enum": ["pegawai", "barang_jasa", "modal_alat", "modal_lainnya"] },
+        "paguAnggaran": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kode", "uraian", "paguAnggaran", "createdAt", "updatedAt"]
+    },
+    "BpoppTransactionRecord": {
+      "title": "BpoppTransactionRecord",
+      "description": "Single BPOPP income, expense, or cash withdrawal transaction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tanggal": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "nomorBku": { "type": "string", "maxLength": 64 },
+        "kodeRekening": { "type": "string", "maxLength": 64 },
+        "uraian": { "type": "string", "maxLength": 300 },
+        "penerima": { "type": "string", "maxLength": 160 },
+        "terimaDari": { "type": "string", "maxLength": 160 },
+        "jenis": { "type": "string", "enum": ["penerimaan", "pengeluaran", "tarik_tunai"] },
+        "metode": { "type": "string", "enum": ["tunai", "bank"] },
+        "nominal": { "type": "number" },
+        "pajak": { "type": "object" },
+        "standarNasional": { "type": "string", "maxLength": 10 },
+        "komponenKolom": { "type": "integer" },
+        "jenisBelanja": { "type": "string", "enum": ["pegawai", "barang_jasa", "modal_alat", "modal_lainnya"] },
+        "inventaris": { "type": "object" },
+        "catatan": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tanggal", "nomorBku", "kodeRekening", "uraian", "penerima", "jenis", "metode", "nominal", "pajak", "createdAt", "updatedAt"]
+    },
+    "HonorMemberRecord": {
+      "title": "HonorMemberRecord",
+      "description": "PTT staff or extracurricular coach honorarium configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nama": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "maxLength": 120 },
+        "skema": { "type": "string", "enum": ["bulanan", "pertemuan"] },
+        "nominal": { "type": "number" },
+        "defaultPertemuan": { "type": "integer" },
+        "routineDays": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nama", "status", "skema", "nominal", "defaultPertemuan", "createdAt", "updatedAt"]
+    },
+    "MonthlyAttendanceRecordDoc": {
+      "title": "MonthlyAttendanceRecordDoc",
+      "description": "Monthly attendance grid (YYYY-MM) mapped by memberId.",
+      "type": "object",
+      "properties": {
+        "monthKey": { "type": "string", "maxLength": 7, "pattern": "^\\d{4}-\\d{2}$" },
+        "records": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["monthKey", "records", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private operator profile indexed by Firebase Auth UID."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/BpoppWorkspace" },
+      "description": "Shared or personal BPOPP accounting workspace metadata, profile, cashCount, and holidays."
+    },
+    "/workspaces/{workspaceId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/WorkspaceMember" },
+      "description": "Authorized team members who can view or edit the workspace."
+    },
+    "/workspaces/{workspaceId}/accountCodes/{codeId}": {
+      "schema": { "$ref": "#/entities/BpoppAccountCode" },
+      "description": "Budget account codes inside the workspace."
+    },
+    "/workspaces/{workspaceId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/BpoppTransactionRecord" },
+      "description": "BPOPP ledger transactions synced across all 15 reports."
+    },
+    "/workspaces/{workspaceId}/honorMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/HonorMemberRecord" },
+      "description": "PTT & Ekstra honorarium personnel list."
+    },
+    "/workspaces/{workspaceId}/monthlyAttendance/{monthKey}": {
+      "schema": { "$ref": "#/entities/MonthlyAttendanceRecordDoc" },
+      "description": "Daily attendance states per YYYY-MM month."
+    }
+  }
+}
